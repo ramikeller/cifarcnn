@@ -1,0 +1,11 @@
+[package]
+name = "cifarcnn"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+burn = { version = "0.21", features = ["train", "wgpu", "vision"] }
+burn-dataset = { version = "0.21", features = ["vision", "builtin-sources"] }
+serde = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+clap = { version = "4", features = ["derive"] }
