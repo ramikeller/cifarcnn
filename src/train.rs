@@ -3,7 +3,7 @@ use burn::{
     data::dataloader::DataLoaderBuilder,
     lr_scheduler::constant::ConstantLr,
     nn::loss::CrossEntropyLossConfig,
-    optim::AdamConfig,
+    optim::{AdamConfig, decay::WeightDecayConfig},
     prelude::*,
     record::CompactRecorder,
     tensor::backend::AutodiffBackend,
@@ -60,7 +60,10 @@ pub struct TrainingConfig {
 }
 
 pub fn train<B: AutodiffBackend>(artifact_dir: &str, device: B::Device) {
-    let config = TrainingConfig::new(CnnConfig::new(NUM_CLASSES), AdamConfig::new());
+    let config = TrainingConfig::new(
+        CnnConfig::new(NUM_CLASSES),
+        AdamConfig::new().with_weight_decay(Some(WeightDecayConfig::new(1e-4))),
+    );
 
     B::seed(&device, config.seed);
 

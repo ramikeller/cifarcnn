@@ -31,7 +31,6 @@ Run inference on a single image file:
 cargo run --release -- predict --image path/to/image.png
 ```
 
-> **Note:** The `predict` command is not yet implemented.
 
 ## Model architecture
 
@@ -43,7 +42,7 @@ Input: [batch, 3, 32, 32]
   → Conv2d(32→64, 3×3) + ReLU + MaxPool2d(2×2)   → [batch, 64, 6, 6]
   → Conv2d(64→128,3×3) + ReLU + MaxPool2d(2×2)   → [batch, 128, 2, 2]
   → Flatten                                      → [batch, 512]
-  → Linear(512→256) + ReLU
+  → Linear(512→256) + ReLU + Dropout(0.3)
   → Linear(256→10)
 Output: logits for 10 classes
 ```
@@ -52,5 +51,7 @@ Output: logits for 10 classes
 
 ## Training results
 
-After 1 epoch: ~36% train accuracy, ~45% validation accuracy (random chance = 10%).
-After 20 epochs: expected ~70–75% validation accuracy.
+| Run | Epochs | Train acc | Valid acc | Notes |
+|-----|--------|-----------|-----------|-------|
+| 1   | 20     | 87.2%     | 72.9%     | Baseline — no regularization |
+| 2   | 20     | 80.0%     | 73.1%     | Dropout 0.3 + weight decay 1e-4 |

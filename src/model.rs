@@ -2,7 +2,7 @@ use burn::{
     nn::{
         conv::{Conv2d, Conv2dConfig},
         pool::{MaxPool2d, MaxPool2dConfig},
-        Linear, LinearConfig, Relu,
+        Dropout, DropoutConfig, Linear, LinearConfig, Relu,
     },
     prelude::*,
 };
@@ -22,6 +22,7 @@ pub struct Cnn<B: Backend> {
     fc1: Linear<B>,
     fc2: Linear<B>,
     relu: Relu,
+    dropout: Dropout,
 }
 
 #[derive(Config, Debug)]
@@ -40,6 +41,7 @@ impl CnnConfig {
             fc1: LinearConfig::new(128 * 2 * 2, 256).init(device),
             fc2: LinearConfig::new(256, self.num_classes).init(device),
             relu: Relu::new(),
+            dropout: DropoutConfig::new(0.3).init(),
         }
     }
 }
@@ -65,7 +67,7 @@ impl<B: Backend> Cnn<B> {
         let x = x.reshape([batch, channels * height * width]);
 
         // FC: [B, 512] → [B, 256] → [B, num_classes]
-        let x = self.relu.forward(self.fc1.forward(x));
+        let x = self.dropout.forward(self.relu.forward(self.fc1.forward(x)));
         self.fc2.forward(x)
     }
 }
