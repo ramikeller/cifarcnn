@@ -1,5 +1,6 @@
 mod data;
 mod model;
+mod predict;
 mod train;
 
 use burn::backend::{Autodiff, Wgpu};
@@ -49,7 +50,7 @@ fn main() {
             train::train::<TrainingBackend>(&artifact_dir, device);
         }
         Command::Predict { image, artifact_dir } => {
-            todo!("inference not implemented yet — image={image}, dir={artifact_dir}");
+            predict::predict::<Backend>(&artifact_dir, &image, device);
         }
     }
 }

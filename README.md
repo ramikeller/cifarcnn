@@ -42,7 +42,7 @@ Input: [batch, 3, 32, 32]
   → Conv2d(3→32, 3×3)  + ReLU + MaxPool2d(2×2)   → [batch, 32, 15, 15]
   → Conv2d(32→64, 3×3) + ReLU + MaxPool2d(2×2)   → [batch, 64, 6, 6]
   → Conv2d(64→128,3×3) + ReLU + MaxPool2d(2×2)   → [batch, 128, 2, 2]
-  → Flatten                                        → [batch, 512]
+  → Flatten                                      → [batch, 512]
   → Linear(512→256) + ReLU
   → Linear(256→10)
 Output: logits for 10 classes
